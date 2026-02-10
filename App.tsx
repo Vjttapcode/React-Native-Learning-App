@@ -1,33 +1,50 @@
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { Button, StyleSheet, Text, View } from 'react-native';
+import { Button, StyleSheet, Text, TextInput, View } from 'react-native';
 
 export default function App() {
-  //data type
-  //string
-  const [name, setName] = useState<string>("Dao Ngoc Duc");
 
-  //number
-  const [age, setAge] = useState<number>(22);
-
-  //null, undefined, boolean
-  const test = null;
-
-  //object, array
-  const [person, setPerson] = useState([6,9])
+  const [name, setName] = useState<string>("no one");
+  
+  const [todoList, setToDoList] = useState([
+    {id: 1, title:"Learn React Native"},
+    {id: 2, title:"Learn React JS"},
+    {id: 3, title:"abcxyz"}
+  ])
 
   
 
   return (
     <View style={styles.container}>
       <View>
-        <Text style={styles.text}>I'm {name}</Text>
-        <Text style={styles.text}>My age is: {JSON.stringify(person)}</Text>
+        <TextInput 
+        onChangeText={n => setName(n)}
+        value={name}
+        autoCapitalize='none' 
+        autoCorrect={false}
+        // keyboardType='default'
+        // maxLength = {6}
+        multiline={true}
+        style={{
+          borderColor: "black",
+          borderWidth: 1,
+          padding: 10,
+          }}/>
+          <Text style={styles.text}>I'm {name}</Text>
       </View>
-      <Text style={styles.text}>Hello 
-        <Text style={styles.children}> React Native!</Text>
-      </Text>
-      <StatusBar style="auto" />
+
+      <Button 
+      title='Add new'
+      onPress={() => alert("Press me")}
+      />
+
+      <View style={{marginTop:20}}>
+        {todoList.map(todo => {
+          return (
+            <Text style={styles.todo}>{todo.title}</Text>
+          )
+        })}
+      </View>
     </View>
   );
 }
@@ -52,5 +69,12 @@ const styles = StyleSheet.create({
     color: "red",
     paddingTop: 30,
     paddingHorizontal: 20,
+    marginTop: 50
   },
+  todo: {
+    fontSize:30,
+    backgroundColor:"gray",
+    marginBottom:20,
+    padding: 15,
+  }
 });
